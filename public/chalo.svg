@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326">
+  <defs>
+    <pattern id="blocks" width="128" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0H128V120H0Z M36 0V120 M84 0V66 M0 66H128 M36 90H128 M36 23H84" fill="none" stroke="#35544a" stroke-width="2"/>
+      <path d="M0 0H128V120" fill="none" stroke="#45625a" stroke-width="5"/>
+    </pattern>
+    <linearGradient id="shade">
+      <stop stop-color="#112521"/><stop offset="1" stop-color="#12241e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#1e372e" d="M0 0h640v326H0z"/>
+  <path fill="url(#blocks)" d="M0 0h640v326H0z"/>
+  <path stroke="#203332" stroke-width="37" fill="none" d="M230-40C450 150 205 190 300 380"/>
+  <path stroke="#58776b" stroke-width="6" fill="none" d="M110 0 640 236M302 326 475 0M270 43 640 204M489 326 640 48"/>
+  <path fill="url(#shade)" d="M0 0h455v326H0z"/>
+  <path fill="none" stroke="#cafa72" stroke-linejoin="round" stroke-width="6" d="m334 264 52-97 60 27 31-62 57 26 35-66"/>
+  <circle cx="334" cy="264" r="24" fill="#cafa72" opacity=".22"/>
+  <circle cx="334" cy="264" r="10" stroke="#132920" stroke-width="5" fill="#cafa72"/>
+  <path fill="#cafa72" d="M569 96c-8-12-28-30-28-49a28 28 0 0 1 56 0c0 19-20 37-28 49"/>
+  <circle cx="569" cy="47" r="11" fill="#1e372e"/>
+  <g transform="rotate(26 478 132)">
+    <rect x="449" y="119" width="58" height="26" rx="9" fill="white" stroke="#192820" stroke-width="3"/>
+    <path fill="#293b34" d="M459 123h5v18h-5zm26 0h10v18h-10z"/>
+  </g>
+  <text x="48" y="181" font-family="Arial,sans-serif" font-size="72" letter-spacing="-4" font-weight="bold" fill="#f4faef">Chalo<tspan fill="#cafa72">.</tspan></text>
+</svg>

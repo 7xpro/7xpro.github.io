@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326">
+  <defs>
+    <radialGradient id="sky" cx=".7">
+      <stop stop-color="#15487e"/><stop offset="1" stop-color="#0b1427"/>
+    </radialGradient>
+    <linearGradient id="plate">
+      <stop stop-color="#396acb"/><stop offset=".52" stop-color="#23519c"/><stop offset="1" stop-color="#0d2b58"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse">
+      <path d="m0 14 28-14 28 14-28 14Z" stroke="#74aaff" fill="none" stroke-opacity=".17"/>
+    </pattern>
+    <g id="layer" stroke="#a4daff" stroke-linejoin="round" stroke-width="1.5">
+      <path d="M331 104v22l128 64 128-64v-22Z" fill="#152e72"/>
+      <path d="m331 104 128-64 128 64-128 64z" fill="url(#plate)"/>
+      <path d="M459 168v22"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v326H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v326H0z"/>
+  <path stroke="#6caffa" fill="none" d="M256 0v66l175 87M28 326l334-167M630 0v44l-140 70M459 325v-85l181-90"/>
+  <g fill="#8fdfff"><circle cx="256" cy="66" r="5"/><circle cx="220" cy="230" r="5"/><circle cx="459" cy="299" r="5"/></g>
+  <use href="#layer" y="104"/>
+  <use href="#layer" y="52"/>
+  <use href="#layer"/>
+  <path d="m402 104 57-28 57 28-57 29Z" fill="#60bcff" stroke="#d0f1ff" stroke-width="3"/>
+  <path d="m428 104 31-15 31 15-31 15Z" fill="#defaff"/>
+  <text x="44" y="181" fill="white" font-family="Arial,sans-serif" font-weight="bold" font-size="65" letter-spacing="-3">DockAir</text>
+</svg>

@@ -1,68 +1,67 @@
+@import '@fontsource-variable/dm-sans';
+@import 'tailwindcss';
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  font-family: 'DM Sans Variable', sans-serif;
+  color: #24251f;
+  background: #e8e8dd;
+  --muted: #585950;
+  --accent: #b94d2b;
+  --olive: #55624d;
+  --pad: clamp(24px, 3.6vw, 54px);
+  --gap: clamp(12px, 1.25vw, 20px);
+  --header: 78px;
+  --top: calc(var(--header) + 2 * var(--gap));
+  --ease: cubic-bezier(.2, .75, .25, 1);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+html { scroll-behavior: smooth; scroll-padding-top: var(--top) }
+button { cursor: pointer }
+svg { flex: none }
+:focus-visible { outline: 3px solid #984421; outline-offset: 4px }
+::selection { background: #f4b59c; color: #23251f }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+h1, h2, h3 { line-height: 1.12 }
+h2 { font-size: clamp(28px, 2.6vw, 38px); letter-spacing: -.048em; font-weight: 720 }
+section h2::after, dialog h2::after {
+  content: '/';
+  margin-left: .55em;
+  color: var(--accent);
+  font-size: .72em;
+  font-weight: 350;
 }
+h3 { font-size: clamp(18px, 1.5vw, 22px); letter-spacing: -.035em; font-weight: 700 }
+p { color: var(--muted); line-height: 1.55; letter-spacing: -.01em }
+h2 + p, h3 + p { margin-top: 9px }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.button, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -.018em;
+  transition: transform .18s var(--ease), box-shadow .2s, background .2s, color .2s;
 }
+.button {
+  background: linear-gradient(#2e2f29, #1b1c18);
+  border-radius: 100px;
+  padding: 0 24px;
+  min-height: 52px;
+  color: #fffef6;
+  box-shadow: inset 0 1px 1px #ffffff40, 0 2px #12130f, 0 5px 10px #24221814;
+}
+.button svg, .text-link svg { width: 17px; height: 17px; transition: transform .3s var(--ease) }
+.button:hover { transform: translateY(-2px); box-shadow: inset 0 1px 1px #ffffff60, 0 2px #12130f, 0 6px 14px #24221829 }
+:is(.button, .text-link):hover svg, .projects .card:hover svg { transform: translate(2px, -2px) }
+.button:active { transform: translateY(1px); box-shadow: inset 0 2px 3px #0006 }
+.text-link:hover { color: var(--accent) }
+.text-link:active { transform: translateY(1px) }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important; animation: none !important }
 }
