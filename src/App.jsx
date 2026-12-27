@@ -1,13 +1,12 @@
-import { createElement, useRef, useState } from 'react'
+import { createElement, useEffect, useRef, useState } from 'react'
 import {
   ArrowDownRight, ArrowUpRight, Check, CodeXml, Copy, Download, Mail,
-  MapPin, Menu, Server, Smartphone, X,
+  MapPin, Menu, Moon, Server, Smartphone, Sun, X,
 } from 'lucide-react'
-import { FaAws, FaLinkedin } from 'react-icons/fa6'
-import Character from './Character'
+import { FaLinkedin } from 'react-icons/fa6'
 import {
   SiAndroidstudio, SiApacheairflow, SiCss, SiDart, SiDocker, SiFirebase,
-  SiFlutter, SiGithub, SiHtml5, SiJavascript, SiMysql, SiPandas, SiPython,
+  SiGithub, SiHtml5, SiJavascript, SiMysql, SiPandas, SiPython,
   SiReact, SiSnowflake, SiVite,
 } from 'react-icons/si'
 import './App.css'
@@ -16,12 +15,23 @@ const github = 'https://github.com/7xpro'
 const email = 'arshadk.dev@gmail.com'
 const linkedin = 'https://www.linkedin.com/in/arshad-khan-a702a9222/'
 
+const platforms = ['Flutter', 'GitHub', 'AWS', 'Docker', 'Snowflake']
+
+function BrandLogo({ name, icon = false }) {
+  const id = name.toLowerCase()
+  return (
+    <svg className={`brand-logo ${id}`} role="img" aria-label={name} aria-hidden={icon}>
+      <use href={`/platforms.svg#${id}${icon && id === 'flutter' ? '-icon' : ''}`} />
+    </svg>
+  )
+}
+
 const stack = [
   {
     name: 'Mobile', icon: Smartphone,
     description: 'Cross-platform apps with native controls and shared state.',
     tools: [
-      ['Flutter', SiFlutter, '#008ed0'], ['Dart', SiDart, '#066cac'],
+      ['Flutter'], ['Dart', SiDart, '#066cac'],
       ['Firebase', SiFirebase, '#ed8900'], ['Android Studio', SiAndroidstudio, '#288554'],
     ],
   },
@@ -38,9 +48,9 @@ const stack = [
     description: 'Python APIs, relational databases, and scheduled data pipelines.',
     tools: [
       ['Python', SiPython, '#3873a0'], ['MySQL', SiMysql, '#096684'],
-      ['Docker', SiDocker, '#2184d8'], ['AWS', FaAws, '#a65c00'],
+      ['Docker', SiDocker, '#2396ed'], ['AWS'],
       ['Apache Airflow', SiApacheairflow, '#058d86'], ['pandas', SiPandas, '#25135b'],
-      ['Snowflake', SiSnowflake, '#0c90bc'],
+      ['Snowflake', SiSnowflake, '#29b5e8'],
     ],
   },
 ]
@@ -69,10 +79,66 @@ const experience = [
   ['Jul – Aug 2025', 'Data engineering', 'DockAir & Snowflake', 'Automated data imports with Airflow and organized raw and processed data in Snowflake.'],
 ]
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('[name="theme-color"]').content = dark ? '#e8e8dd' : '#151918'
+    setDark(!dark)
+    try {
+      localStorage.setItem('theme', theme)
+    } catch { /* Keep the selection for this page if storage is disabled. */ }
+  }
+
+  return (
+    <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={label} title={label}>
+      {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+    </button>
+  )
+}
+
 function Header() {
   const [open, setOpen] = useState(false)
   const about = useRef(null)
   const menu = useRef(null)
+  const nav = useRef(null)
+
+  useEffect(() => {
+    const links = [...nav.current.querySelectorAll('a')]
+    const sections = links.map(link => document.querySelector(link.hash))
+    let stops
+
+    function update() {
+      const active = stops.findLastIndex(stop => window.scrollY >= stop)
+      links.forEach((link, i) => {
+        if (i === active) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      })
+    }
+
+    function measure() {
+      const root = document.documentElement
+      const inset = parseFloat(getComputedStyle(root).scrollPaddingTop)
+      const bottom = root.scrollHeight - innerHeight - 1
+      stops = sections.map(section => Math.min(bottom,
+        section.getBoundingClientRect().top + scrollY - inset - innerHeight * .15))
+      update()
+    }
+
+    const observer = new ResizeObserver(measure)
+    observer.observe(document.body)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', measure)
+    measure()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
 
   return (
     <header className="sticky z-10 flex items-center justify-between" onKeyDown={event => {
@@ -83,14 +149,17 @@ function Header() {
     }} onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
     }}>
-      <a className="brand leading-tight" href="#home" onClick={() => setOpen(false)}>
-        Arshad Khan <span className="block">Full-Stack Developer</span>
-      </a>
+      <div className="flex items-center gap-3">
+        <a className="brand leading-tight" href="#home" onClick={() => setOpen(false)}>
+          Arshad Khan <span className="block">Full-Stack Developer</span>
+        </a>
+        <ThemeToggle />
+      </div>
       <button className="menu" ref={menu} aria-expanded={open} aria-controls="nav"
         aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
         {open ? <X /> : <Menu />}
       </button>
-      <nav id="nav" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
+      <nav ref={nav} id="nav" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
         <a href="#home">Home</a>
         <button onClick={() => about.current.showModal()}>About</button>
         <a href="#stack">Tech Stack</a>
@@ -98,7 +167,11 @@ function Header() {
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a className="button" href="#contact" onClick={() => setOpen(false)}>Let’s Work Together <ArrowUpRight /></a>
+      <a className="button" href="#contact" onClick={() => setOpen(false)}>
+        <span className="max-[451px]:hidden">Let’s Work Together</span>
+        <span className="min-[451px]:hidden">Contact</span>
+        <ArrowUpRight />
+      </a>
       <dialog ref={about} aria-labelledby="about-title" onClick={event => {
         if (event.target === about.current) about.current.close()
       }}>
@@ -117,7 +190,7 @@ function Header() {
 function Hero() {
   return (
     <>
-      <section className="hero flex flex-col justify-center" aria-labelledby="name">
+      <section className="hero" aria-labelledby="name">
         <div className="intro">
           <div className="eyebrow">Hello, I’m</div>
           <h1 id="name">Arshad Khan</h1>
@@ -132,15 +205,14 @@ function Hero() {
             <span><MapPin />Based in India</span>
           </div>
         </div>
+        <div className="portrait">
+          <img src="/character.png" width="1254" height="1254" alt="" fetchPriority="high" />
+        </div>
       </section>
       <div className="platforms text-center">
         <p>Tools and platforms I work with</p>
         <div className="flex flex-wrap items-center justify-center">
-          <span><SiFlutter />Flutter</span>
-          <span><SiGithub />GitHub</span>
-          <FaAws aria-label="AWS" className="aws" />
-          <span><SiDocker />docker</span>
-          <span><SiSnowflake />snowflake</span>
+          {platforms.map(name => <BrandLogo name={name} key={name} />)}
         </div>
       </div>
     </>
@@ -160,7 +232,7 @@ function TechStack() {
           <button key={name} aria-pressed={filter === i} onClick={() => setFilter(i)}>{name}</button>
         ))}
       </div>
-      <div className="mt-6 grid gap-3" aria-live="polite" key={filter}>
+      <div className="cards mt-6 grid gap-4" aria-live="polite" key={filter}>
         {stack.map(({ name, icon: Icon, description, tools }, i) => (
           (!filter || filter === i + 1) &&
           <article key={name} className="card p-5 sm:p-6">
@@ -171,7 +243,10 @@ function TechStack() {
             <p className="mt-3">{description}</p>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
               {tools.slice(0, expanded || filter ? tools.length : 4).map(([tool, Logo, color]) => (
-                <li className="flex items-center gap-2 text-sm font-medium" key={tool}>{createElement(Logo, { color })}{tool}</li>
+                <li className="flex items-center gap-2 text-sm font-medium" key={tool}>
+                  {Logo ? createElement(Logo, { color, 'aria-hidden': true }) : <BrandLogo name={tool} icon />}
+                  {tool}
+                </li>
               ))}
             </ul>
           </article>
@@ -189,16 +264,16 @@ function Projects() {
     <section className="projects flex flex-col" id="projects">
       <h2>Featured Projects</h2>
       <p>A few of my recent apps and data projects.</p>
-      <div className="mt-6 grid gap-4">
+      <div className="cards mt-6 grid gap-4">
         {projects.map(({ name, repo, description, cover, tools }) => (
-          <a className="card group overflow-hidden" key={repo} href={github + '/' + repo}>
+          <a className="card group flex flex-col overflow-hidden" key={repo} href={github + '/' + repo}>
             <div className="overflow-hidden">
               <img className="w-full transition-transform duration-500 group-hover:scale-105" src={cover} loading="lazy" width="640" height="326" alt="" />
             </div>
-            <div className="px-5 pt-5 pb-3 sm:px-6">
+            <div className="flex flex-1 flex-col px-5 pt-5 pb-3 sm:px-6">
               <h3>{name}</h3>
               <p>{description}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2">
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 pt-3">
                 <small className="font-medium">{tools}</small>
                 <span className="text-link">View on GitHub <ArrowUpRight /></span>
               </div>
@@ -252,7 +327,7 @@ function Contact() {
         <p>Have a project in mind or an open role?<br />I’d love to hear from you.</p>
         <a className="button" href={'mailto:' + email}>Get in Touch <ArrowUpRight /></a>
       </div>
-      <div className="details mt-7 grid gap-4">
+      <div className="details grid gap-4">
         <div>
           <a href={'mailto:' + email}><Mail />{email}</a>
           <button onClick={copyEmail} aria-label="Copy email" title="Copy email">
@@ -275,15 +350,12 @@ export default function App() {
   return (
     <div id="home" className="mx-auto w-[94%] max-w-[1340px] lg:w-[92%]">
       <Header />
-      <main className="relative isolate grid items-start min-[901px]:grid-cols-[54%_46%]">
-        <Character />
-        <div className="content min-w-0 min-[901px]:col-start-1 min-[901px]:row-start-1">
-          <Hero />
-          <TechStack />
-          <Projects />
-          <Experience />
-          <Contact />
-        </div>
+      <main>
+        <Hero />
+        <TechStack />
+        <Projects />
+        <Experience />
+        <Contact />
       </main>
     </div>
   )
