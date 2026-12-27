@@ -76,6 +76,49 @@ h2 + p, h3 + p { margin-top: 9px }
 .text-link:hover { color: var(--accent) }
 .text-link:active { transform: translateY(1px) }
 
+/* Anchor the ink's center (360, 180 in the SVG) to the toggle as it grows. */
+:root {
+  --ink-width: max(235vw, 135vh);
+  --ink-height: max(210vh, 135vw);
+  --ink-start: var(--wipe-x) var(--wipe-y);
+  --ink-end: calc(var(--wipe-x) - .36 * var(--ink-width)) calc(var(--wipe-y) - .18 * var(--ink-height));
+  --ink-time: 880ms cubic-bezier(.42, .06, .4, 1) both;
+}
+@keyframes theme-wipe {
+  from {
+    mask-size: 0 0, 100% 100%;
+    mask-position: var(--ink-start), 0 0;
+    background-size: 0 0;
+    background-position: var(--ink-start);
+  }
+  to {
+    mask-size: var(--ink-width) var(--ink-height), 100% 100%;
+    mask-position: var(--ink-end), 0 0;
+    background-size: var(--ink-width) var(--ink-height);
+    background-position: var(--ink-end);
+  }
+}
+
+:root:active-view-transition * { transition: none !important }
+/* Cut the ink out of the old page, then reveal the new page just behind it. */
+::view-transition-image-pair(root) {
+  background: #070911 url('/ink.svg') no-repeat;
+  animation: theme-wipe var(--ink-time);
+}
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: theme-wipe var(--ink-time);
+  mask-image: url('/ink.svg');
+  mask-repeat: no-repeat;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  mask-image: url('/ink.svg'), linear-gradient(black, black);
+  mask-composite: exclude;
+}
+::view-transition-new(root) {
+  animation-delay: 95ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
