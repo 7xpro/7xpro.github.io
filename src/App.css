@@ -10,61 +10,8 @@
     var(--backdrop, linear-gradient(125deg, #d8e3d6, #f5ebda 54%, #d1dece));
 }
 [data-theme="dark"] .scenery {
-  --peach: #d8652b;
-  --apricot: #ffac5b;
-  --sage: #208563;
-  --mint: #5ad9a6;
-  --ring: #ffffff59;
   --glow: #603624;
   --backdrop: linear-gradient(125deg, #142321, #141415 54%, #1d2b26);
-}
-
-/* Separate horizontal and vertical timing keeps the circles moving through turns. */
-.scenery::before, .scenery::after {
-  content: '';
-  position: absolute;
-  width: calc(2 * var(--radius));
-  aspect-ratio: 1;
-  margin: calc(-1 * var(--radius));
-  border-radius: 50%;
-  background: radial-gradient(closest-side,
-    var(--core), var(--color) 52%, transparent 100%);
-  outline: 1.5px solid var(--ring, #ffffffdf);
-  outline-offset: calc(-.15 * var(--radius));
-  will-change: translate, transform;
-  animation: drift-across var(--across) ease-in-out infinite alternate,
-             drift-vertical var(--vertical) ease-in-out infinite alternate;
-}
-.scenery::before {
-  --radius: min(12vmax, 26vmin);
-  --core: var(--apricot, #ffd48f);
-  --color: var(--peach, #ff995d);
-  --across: 13s;
-  --vertical: 8s;
-  --travel: 92vw;
-  --rise: -18vh;
-  --fall: 69vh;
-  left: 4%;
-  top: 24%;
-  animation-delay: -1s, -2.5s;
-}
-.scenery::after {
-  --radius: min(16vmax, 32vmin);
-  --core: var(--mint, #a6ebbc);
-  --color: var(--sage, #72c59a);
-  --across: 17s;
-  --vertical: 11s;
-  --travel: -94vw;
-  --rise: 8vh;
-  --fall: -80vh;
-  left: 97%;
-  top: 86%;
-  animation-delay: -1.5s, -2.25s;
-}
-@keyframes drift-across { to { translate: var(--travel) 0 } }
-@keyframes drift-vertical {
-  from { transform: translateY(var(--rise)) }
-  to { transform: translateY(var(--fall)) }
 }
 
 #home { padding-block: var(--gap) }
@@ -76,7 +23,6 @@ header, main > section, footer {
   border-radius: clamp(22px, 2.35vw, 34px);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  /* The circles have soft edges so the panels don't need to blur each frame. */
   main > section, footer { background: var(--glass) }
   header {
     background: var(--header-glass);
